@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>경주, 천년의 숨결을 걷다 | 인터랙티브 경주 여행 가이드 & 플래너</title>
+  <meta name="description" content="아름다운 천년고도 경상북도 경주시의 주요 명소를 둘러보고, 나만의 여행 코스를 설계하는 스마트 웹 플래너. 당일치기부터 2박3일 코스까지 맞춤 일정을 계획해보세요.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. HEADER & NAVIGATION
+       ========================================== -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">
+        <span>慶州</span> 경주, 시간을 걷다
+      </a>
+      <ul class="nav-links">
+        <li><a href="#explore" class="nav-link">명소 탐색</a></li>
+        <li><a href="#planner" class="nav-link">여행 플래너</a></li>
+        <li><a href="#courses" class="nav-link">추천 코스</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. HERO SECTION
+       ========================================== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-tagline">Golden Kingdom of Silla</div>
+      <h1 class="hero-title">천년의 시간 속으로,<br>경주 여행을 디자인하다</h1>
+      <p class="hero-description">눈부신 밤하늘 아래 빛나는 첨성대부터 한옥 감성이 가득한 황리단길까지. 경주의 역사와 트렌디한 명소들을 엮어 오직 당신만을 위한 맞춤 여행 일정을 기획해보세요.</p>
+      <a href="#explore" class="hero-btn">여행 계획하기</a>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. EXPLORE SECTION (명소 탐색)
+       ========================================== -->
+  <section class="explore container" id="explore">
+    <h2 class="section-title">경주의 매력 찾기</h2>
+    <p class="section-subtitle">신라의 위대한 유산부터 젊음이 넘치는 트렌디한 거리까지, 원하는 테마를 선택해 경주의 대표 명소들을 탐색해 보세요.</p>
+    
+    <div class="filter-container">
+      <button class="filter-btn active" data-category="all">전체보기</button>
+      <button class="filter-btn" data-category="history">역사/유적</button>
+      <button class="filter-btn" data-category="nature">자연/휴양</button>
+      <button class="filter-btn" data-category="food">맛집/카페</button>
+      <button class="filter-btn" data-category="activity">액티비티</button>
+    </div>
+
+    <div class="spots-grid" id="spotsGrid">
+      <!-- Dynamic spot cards will be loaded here via JS -->
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. INTERACTIVE PLANNER SECTION
+       ========================================== -->
+  <section class="planner-section" id="planner">
+    <div class="container">
+      <h2 class="section-title">나만의 일정 플래너</h2>
+      <p class="section-subtitle">가고 싶은 명소를 플래너에 담아 날짜별 동선을 조율하고, 지도상에 시각화된 완벽한 경주 여행 루트를 만들어 보세요.</p>
+      
+      <div class="planner-container">
+        
+        <!-- Left: Planner Board -->
+        <div class="planner-panel">
+          <div class="planner-header">
+            <div class="planner-title-area">
+              <h3>여행 일정표</h3>
+              <p>상세 일정 시간 및 메모를 자유롭게 입력해보세요.</p>
+            </div>
+            <div class="planner-controls">
+              <button class="btn-control btn-print" id="btnPrint" onclick="window.print()">
+                🖨️ 일정 인쇄/PDF 저장
+              </button>
+              <button class="btn-control btn-reset" id="btnReset">
+                🔄 초기화
+              </button>
+            </div>
+          </div>
+
+          <!-- Day Navigation Tabs -->
+          <div class="day-tabs" id="dayTabs">
+            <!-- Dynamic day tabs (Day 1, Day 2...) will be loaded here -->
+            <button class="btn-add-day" id="btnAddDay">+ 일차 추가</button>
+          </div>
+
+          <!-- Timeline Content -->
+          <div class="plan-timeline" id="planTimeline">
+            <!-- Dynamic timeline items for active day will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Right: Interactive Virtual Map -->
+        <div class="map-panel">
+          <div class="map-header">
+            <h3>스마트 루트 맵</h3>
+            <p>선택한 일정의 관광지 거점과 연결 동선이 지도에 실시간 표시됩니다.</p>
+          </div>
+          
+          <div class="map-canvas">
+            <svg class="map-svg" viewBox="0 0 550 450" id="mapSvg">
+              <!-- SVG Background Grid/Aesthetics -->
+              <rect width="100%" height="100%" fill="#0F172A" rx="8" />
+              <!-- Water paths / Aesthetic lines representing rivers/lakes -->
+              <path d="M 50,150 Q 200,160 300,100 T 500,80" fill="none" stroke="#1E293B" stroke-width="6" />
+              <path d="M 300,100 Q 320,180 280,260 T 360,400" fill="none" stroke="#1E293B" stroke-width="4" />
+              
+              <!-- Route connection line -->
+              <path id="routeLine" class="map-route-line" d="" />
+              
+              <!-- Dynamic Nodes & Labels will be drawn here by app.js -->
+              <g id="mapNodesGroup"></g>
+            </svg>
+          </div>
+
+          <div class="map-legend">
+            <div class="legend-item">
+              <div class="legend-dot normal"></div>
+              <span>미선택지</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot route"></div>
+              <span>일정 포함</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot active"></div>
+              <span>현재 선택</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. COURSE RECOMMENDATION SECTION
+       ========================================== -->
+  <section class="courses container" id="courses">
+    <h2 class="section-title">추천 테마 코스</h2>
+    <p class="section-subtitle">경주 여행이 처음이신가요? 경주의 매력을 극대화한 검증된 코스를 확인하고 클릭 한 번으로 내 일정에 적용해 보세요.</p>
+    
+    <div class="courses-grid" id="coursesGrid">
+      <!-- Dynamic recommended courses will be loaded here via JS -->
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. DETAIL MODAL (명소 상세보기)
+       ========================================== -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-container">
+      <div class="modal-image-wrapper">
+        <img src="" alt="관광지 이미지" class="modal-img" id="modalImg">
+        <button class="btn-close-modal" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-title-area">
+          <h3 class="modal-title" id="modalTitle">불국사</h3>
+          <span class="modal-subtitle" id="modalSubtitle">Bulguksa Temple</span>
+        </div>
+        <div class="modal-info-pills" id="modalPills">
+          <!-- Pills like Category & Suggested Time will be loaded here -->
+        </div>
+        <p class="modal-description" id="modalDesc">
+          불국사는 대한민국 경상북도 경주시에 있는 통일신라 시대의 사찰로, 대표적인 불교 문화 유산입니다. 1995년 유네스코 세계문화유산으로 지정되었습니다.
+        </p>
+        <div class="modal-actions">
+          <button class="modal-btn-add" id="modalBtnAdd" data-spot-id="">
+            🗓️ 일정에 추가하기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       7. FOOTER
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h4>慶州 : 시간을 걷다</h4>
+          <p>경상북도 경주시의 아름다운 유산과 다채로운 여행 경험을 제안합니다.</p>
+          <p style="margin-top: 10px; font-size: 0.8rem;">본 애플리케이션은 순수 웹 기술(HTML, CSS, JS)로 구현되어 오프라인과 로컬 환경에서도 완전하게 동작합니다.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#explore" class="footer-link">명소 탐색</a></li>
+          <li><a href="#planner" class="footer-link">여행 플래너</a></li>
+          <li><a href="#courses" class="footer-link">추천 코스</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Gyeongju Travel Guide Project. All Rights Reserved. Designed by Antigravity.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
